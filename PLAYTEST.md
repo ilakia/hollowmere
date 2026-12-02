@@ -6,9 +6,7 @@ is playing. The hypotheses and the analysis plan are fixed in STUDY2.md (5b) and
 
 ## Before each session (checklist)
 
-- [ ] **Charger connected and recognised.** In a terminal: `pmset -g batt` must say *AC Power*. The test
-      laptop's battery is worn ("Service Recommended", 53%) and the Mac switched off twice when the model
-      started on battery.
+- [ ] **Charger connected.** The language model needs a stable power supply while it runs.
 - [ ] Ollama running: `brew services start ollama`, then `ollama list` shows `llama3.2:3b`.
 - [ ] Laptop cool, other apps closed (browser, video).
 - [ ] Sound on, headphones ready (Walt speaks).
@@ -27,7 +25,7 @@ Only continue after a clear yes. Write "consent: yes" on the log sheet.
 ## Starting
 
 ```
-cd /Users/ilakia/hollowmere
+cd hollowmere
 .venv/bin/python play_window.py --playtest
 ```
 

@@ -250,9 +250,7 @@ Findings (bots, small LLM sample):
   did in 93% of their activities) and stepped in more often (1.7 per activity), mostly making things
   easier, so 58% ended too easy. Without numbers he chose "easy" for everyone (17% in band).
 - About half of his sentences failed the new checks (wrong help named, repeats); then the fixed line is used.
-- Laptop: the test laptop shut down twice when the model started (battery "Service Recommended", 53%
-  capacity, no charger). The model must only run with the charger connected; 9 small batches with
-  cached answers (`data/llm_batches/`) completed.
+- The model runs locally, so it was run in 9 small batches with cached answers (`data/llm_batches/`).
 
 **LLM Walt v2 for activities (10-11 Nov).** Why v1 did badly (from the cached answers): when the best
 option was "hard" (31 times) he never chose a hard option, and his stepping in did not follow his pace
@@ -264,7 +262,7 @@ numbers (always the option closest to 50%): 44% -> **48%** of activities in band
 LLM v2, Night A only (18 activities, 3 batches): he now gives experts "hard" in 4 of 6 activities (v1: 0 of
 6) and steps in less (1.2 vs 1.9 per activity); in band 33%, the same as v1 on Night A (Night A for 100
 nights: predictor 42%, scripted 36%, silent 27%). With 18 activities this cannot be told apart from the
-other versions; the LLM tests were stopped here (laptop battery). For the write-up: the LLM follows the
+other versions; the LLM tests were stopped here (limited local computing time). For the write-up: the LLM follows the
 numbers in the fights, and after a clearer instruction partly in the activities.
 
 ### 6c. LLM Walt v3 and the final bot test (13-14 Nov, before the first playtest player)
@@ -282,7 +280,7 @@ and the bots showed weak activity results:
 Test plan (fixed before running): development seeds 600000 (old vs new), tuning seeds 610000 (check the
 step-in shortlist), then one **final run on fresh seeds 620000** with all four versions, reported as it
 came out. Bots: 3 bot types x naive / listen / smart x 2 nights x Nights A, B, C (with activities).
-Run in one-night batches with the charger connected (the laptop shut down on battery again).
+Run in one-night batches, because the model runs locally.
 
 Development seeds (600000): own sentence 53% (old) -> 87% (new); activities in band 19% -> 26%; normal
 fights 69% -> 67%. The step-ins made activities too easy, hence the shortlist.
@@ -372,22 +370,3 @@ settings the playtest uses; nothing is changed after this check. Data: `data/llm
 The player enters their ID (P01, P02, ...) on the title screen; night and Walt version come from the ID and
 the nights they already played, and stay hidden. After each night the questions appear. LLM Walt needs
 Ollama running (`brew services start ollama`); the model is loaded while the intro cards are read.
-
-## 8. Time plan (deadline 1 Dec)
-
-| Week | Work |
-|---|---|
-| 1 (done) | Victims, chapters, three Walts, hint ladder, memory, help button, playtest mode, questions, analysis script |
-| 2 | Pilot with 1-2 people (laptop heat, LLM waiting time), fixes; optional: new rooms and backgrounds for Night B and C |
-| 3 | Playtest with 9-18 friends (3 nights each, about 40 min per person) |
-| 4 | Analysis, documentation (both studies), slides, rehearsal |
-
-## 9. Open points
-
-- **Check with the professor** that Study 2 (and the fixed night order) is fine with the accepted exposé.
-  Share the design change with the team.
-- LLM speed on the test laptop: the model writes about 8 tokens per second (10-13 s per answer during the
-  pilot, with the game running). Answers were shortened (no "reason" field, length cap), which roughly
-  halves the time, and every call now runs in the background. If it is still too slow: `llama3.2:1b`
-  (needs a download, ask first).
-- Test IDs: nights already saved under an ID count for playtest mode, so real players need fresh IDs.

@@ -1,7 +1,18 @@
-# Hollowmere (v0.2, theme park version)
+# Hollowmere
 
 Case study for *Emerging Technologies and AI*, HTW Berlin.
 **Skill-Adaptive AI Companion and Storyline Director: Rule-Based, Bandit and LLM Control Compared**
+
+**Start here: [REPORT.md](REPORT.md)** is the final report (both studies, results, limitations, future work).
+[STUDY2.md](STUDY2.md) documents the design of Study 2 as built. This README covers how to run the code, the
+files, the design decisions and the Study 1 details.
+
+**Main results (bots only):**
+- Study 1: the prediction model alone keeps 78.5% of rooms in band, the LLM choosing from its best options
+  76.5%, the bandit 75.7%, the rule director 64.0%, a plain LLM 39.9%.
+- Study 2 (final check, fresh seeds 640000): rooms in band with LLM Walt 62%, scripted Walt 57%, silent Walt
+  53%, predictor 67%. Paired on the same 54 bot nights, LLM Walt is +9 points (95% interval +2 to +17) above
+  silent Walt.
 
 You are trapped in Hollowmere Park at night. Walt, an old mechanic, guides you through 9 haunted attractions in 3 zones. Before each attraction, a "director" decides which attraction comes next, how hard it is, and how Walt helps. At the exit gate Walt reveals he is a ghost and fights you. This repo is the game the directors are tested in. Everything runs offline on your own laptop.
 
@@ -68,7 +79,7 @@ python llm_experiment.py --controller llm_risk --games 25 --batch 2 --pause 180 
 
 **Seeds:** 0–1999 training (tables, tuning, bandit learning), 50000+ validation (bandit exploration strength), 100000–100999 final director test, 200000+ failure-predictor test. Nothing was tuned on test seeds.
 
-## How the game works (numbers still being balanced)
+## How the game works
 
 - A run is 10 rooms: 3 attractions per zone, then the finale. Each room is a turn-based fight. Each turn: you act, Walt acts, ghosts act.
 - You can **attack**, **defend** (halves damage that turn) or drink a **potion** (3 per run).
@@ -79,7 +90,7 @@ python llm_experiment.py --controller llm_risk --games 25 --batch 2 --pause 180 
 
 **Target band (frozen 19 Oct):** a room is *in band* if it was cleared without dying and the player lost 30 to 70% of all the HP they had in that room: the HP at the start plus any HP healed during the room (potions, Walt's heal), i.e. `damage_taken / (hp_start + hp_healed)`. Below 30% is *too easy*, a death or above 70% is *too hard*. This rule is fixed before any controller is built, so no controller can be "graded in its favour". It was changed once, on 19 Oct, before any director existed (see design decisions).
 
-## Design decisions so far (X instead of Y because Z)
+## Design decisions (X instead of Y because Z)
 
 - **Own game instead of the NetHack dataset**, because recorded NetHack games cannot contain my director's decisions, so controllers would have to be tested in simulation either way, and NetHack would cost weeks of learning and data parsing.
 - **Turn-based instead of real-time**, because bots and logging stay simple and every result can be reproduced from its seed.
@@ -100,7 +111,7 @@ python llm_experiment.py --controller llm_risk --games 25 --batch 2 --pause 180 
 - **Pixel art, sound and music made in code instead of downloaded assets**, so there are no image files or licence questions. Charge-ups are shown by an orange glow, shaking and a "!" for everyone; Walt's "DEFEND!" bubble and the flashing Defend button only appear in `hint` mode, otherwise the window would give every player the hint for free.
 - **No extra "guard" help mode (Walt fights only when the player's HP is low) instead of a 5th mode**, because `fight` already works as a rescue (beginner deaths per room 0.21 with `stay_back` vs 0.04 with `fight`, random director, 500 runs per bot type), the main balance problem is rooms being *too easy*, not too hard, and an automatic in-room rescue would do part of the director's job for it, which blurs the comparison between directors. A 5th mode would also grow the bandit's choices from 12 to 15. Walt can still be *shown* stepping in during `fight`/`heal` in the pygame panel.
 
-## Current balance (fixed director, 500 runs per bot type, 19 Oct, after balancing)
+## Game balance (fixed director, 500 runs per bot type, after balancing)
 
 | Bot | Escaped | Too easy | In band | Too hard | Finale close win |
 |---|---|---|---|---|---|
@@ -110,7 +121,7 @@ python llm_experiment.py --controller llm_risk --games 25 --batch 2 --pause 180 
 
 Balancing changes (19 Oct): wisp HP 14 → 20, rest heal 40 → 60, Walt's lantern blast 22 → 18 (reasons in `game/config.py` and the problem log). Every bot type now has rooms on both sides of the band, so an adaptive director has room to improve. Experts are still too easy in half the rooms on `normal`, which a director can fix by choosing `hard`.
 
-## Results so far (test seeds 100000–100999, 1000 runs per bot type, bots only)
+## Study 1 results (test seeds 100000–100999, 1000 runs per bot type, bots only)
 
 Share of rooms in band:
 
